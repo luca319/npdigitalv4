@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucas - Professional Case Studies Wiki</title>
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React & Babel for Logic -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .prose table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.875rem; border: 1px solid #e2e8f0; }
+        .prose th, .prose td { padding: 0.75rem; border: 1px solid #e2e8f0; text-align: left; }
+        .prose th { background-color: #f8fafc; font-weight: 700; }
+        .prose blockquote { border-left: 4px solid #cbd5e1; padding-left: 1rem; margin-left: 0; font-style: italic; color: #475569; }
+        ::selection { background: #dbeafe; }
+        .sidebar-scroll::-webkit-scrollbar { width: 4px; }
+        .sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+        .sidebar-scroll::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useMemo, useEffect } = React;
+
+        const STUDY_DATA = [
+          {
+            section: "AEON INSURANCE BROKERS",
+            items: [
+              {
+                id: "aeon1",
+                question: "1. 42,700+ Impressions (AEON Insurance)",
+                answer: `Situation:
+"When I joined AEON as part of the pioneer team, there was no digital presence at all — no website, nothing. My role was to build the foundation."
+
+Context (Why Branded Only):
+"At that time, my CEO's direction was clear — focus on branded keywords first, don't invest resources into transactional keywords yet. The priority was establishing our brand presence and making sure people searching for 'AEON Insurance' could find us.
+Also, I was wearing multiple hats — I wasn't just doing marketing. I was also the front-end developer building internal systems for our Business Development units. So my bandwidth was split."
+
+Action:
+"I built the company's first corporate website from scratch — handled the development and the SEO. Focused on:
+- Branded keyword optimization (AEON Insurance, AEON Insurance Brokers, etc.)
+- Proper site structure and on-page SEO fundamentals
+- Google Search Console setup and indexing
+- Google Business Profile optimization
+- Basic content pages (About, Services, Contact)"
+
+Result:
+"Within 12 months, we achieved 42,700+ impressions — primarily from branded searches. For a new company establishing its digital footprint, that was the foundation we needed and CEO Direction"`
+              },
+              {
+                id: "aeon2",
+                question: "2. Introduce yourself",
+                answer: `Sure! I'm Lucas, a digital marketing professional with 13 years of experience across agency, FinTech, telecommunications, and e-commerce.
+Currently, I'm at AEON Insurance Brokers where I built their digital marketing function from scratch — launched their first website, improved team efficiency by 90% through digital systems.
+Before that, I led digital strategy at Opusin, a digital agency, where I managed 10+ client portfolios, delivered 4.2x ROAS on paid campaigns, and maintained 97% client retention. That agency experience gave me the full picture — from pitching and proposals to execution and performance reporting.
+I've also driven results on the client side — at CW Tech I reduced acquisition costs by 47% and hit conversion rates 3x above industry benchmarks. At Digi, I grew digital revenue by 34% year-on-year.
+Now, I'm looking to bring all of this together at an agency like NP Digital — where I can combine my performance marketing expertise with business development and team leadership. The Malaysia expansion opportunity really excites me`
+              },
+              {
+                id: "aeon3",
+                question: "3. day to day role in AEON Insurance Brokers",
+                answer: `At AEON Insurance Brokers, I'm essentially a one-person marketing team, so my day-to-day is quite varied and hands-on.
+
+1) Content & Digital Presence:
+A large part of my role involves managing our website and content. I handle SEO optimisation, write and publish content, and monitor our digital performance. I built our corporate website from scratch, which has generated over 42,000 impressions in under 12 months.
+
+2) Campaign & Communications:
+I develop and execute digital marketing campaigns—this includes planning, creating assets, coordinating with internal stakeholders, and tracking results. I also handle internal communications and product updates for our sales and business development teams.
+
+3) Process & Systems:
+I've spent a lot of time building workflows and systems to improve efficiency. For example, I developed a digital onboarding system that improved our BD team's efficiency by 90%—essentially automating what used to be very manual processes.
+
+4) Vendor & Stakeholder Management:
+I also manage relationships with external vendors and third-party partners, including our integration with AEON Credit wallet. This involves coordination, ensuring deliverables are met, and maintaining seamless communication across multiple touchpoints.
+
+5) Compliance:
+Since we're in the insurance industry, I ensure all our marketing materials and digital initiatives comply with Bank Negara Malaysia regulations.
+
+So in summary, my days involve a mix of content creation, campaign execution, cross-functional collaboration, and process improvement—wearing multiple hats to drive our digital presence forward`
+              },
+              {
+                id: "aeon4",
+                question: "4. Why left AIBM",
+                answer: `I joined AEON as part of the pioneer team — I built the digital marketing function from scratch, launched the company's first website, and drove over 42,000 impressions in under a year. It was a great experience building something from zero.
+
+Recently, there's been a leadership transition — my CEO, who I worked closely with, has moved on, and with the new leadership, the business direction has shifted. It felt like a natural point to explore new opportunities.`
+              }
+            ]
+          },
+          {
+            section: "AGENCY EXPERIENCE: OPUSIN",
+            items: [
+              {
+                id: "op1",
+                question: "6. Opusin: 97% client retention?",
+                answer: `"Client retention came down to three things:
+First, clear expectations. At onboarding, I made sure clients understood what we'd deliver, the timeline, and how we'd measure success — no overpromising.
+Second, consistent communication. I set up monthly performance reviews with clients — not just sending reports, but walking them through the data, what's working, what we're adjusting. Clients stay when they feel informed.
+Third, proactive problem-solving. If a campaign underperformed, I'd flag it early with a solution — not wait for the client to complain. That builds trust.
+Out of the clients I managed, we only lost one in two years — and that was due to their budget cuts, not performance."`
+              },
+              {
+                id: "op2",
+                question: "7. Opusin: ROI by 63%?",
+                answer: `Most clients came to us spending money but not tracking properly. So the first thing I did was fix attribution — making sure we knew which channels actually drove conversions, not just clicks.
+From there, it was about reallocation. For example, one client was spending 60% on display ads with low conversion. We shifted budget to retargeting and search — channels with higher intent. Within 3 months, same budget, 40% more conversions.
+I also pushed for landing page optimization — many clients sent traffic to their homepage instead of dedicated landing pages. Small changes like clearer CTAs, faster load times, and matching ad copy to landing page improved conversion rates significantly.
+The 63% is an average across the portfolio — some clients saw 30%, others over 100%."`
+              },
+              {
+                id: "op3",
+                question: "8. Opusin: organic traffic by 187%",
+                answer: `This was mostly SEO fundamentals done consistently:
+Technical SEO first — I audited client websites for issues like slow page speed, broken links, poor mobile experience, missing meta tags. Fixed the foundations.
+Keyword strategy — I focused on long-tail keywords with high intent but lower competition. For example, instead of fighting for 'insurance Malaysia,' we targeted 'best car insurance for young drivers Malaysia.' Easier to rank, more qualified traffic.
+Content calendar — I implemented a consistent publishing schedule. Blog posts, FAQs, guides — content that answers what people are actually searching for.
+Backlink outreach — We partnered with industry blogs and got featured in listicles, which boosted domain authority.
+187% sounds big, but when clients start from a low base with poor SEO, the gains come fast in the first 12-18 months."`
+              },
+              {
+                id: "op4",
+                question: "9. Opusin: 4.2x ROAS on Paid Media?",
+                answer: `A few things:
+Audience segmentation — Instead of broad targeting, I built custom audiences based on behavior. Retargeting website visitors, lookalike audiences from existing customers — these convert much higher than cold audiences.
+Creative testing — I ran A/B tests on ad creatives weekly. Different headlines, images, CTAs. The winners got scaled, losers got cut. Most clients weren't testing at all before.
+Funnel alignment — Top-of-funnel ads for awareness (video, content), bottom-of-funnel for conversion (retargeting, offers). Many clients were running conversion campaigns to cold audiences — that's expensive.
+Negative keywords & exclusions — On Google Ads, I aggressively managed negative keywords to stop wasting spend on irrelevant searches. On Facebook, I excluded recent converters so we weren't paying to reach people who already bought.
+4.2x was the average. Some campaigns hit 6-7x, some were 2-3x. It depends on the industry and margins.
+
+Formula: ROAS = Revenue ÷ Ad Spend.
+Example: RM42,000 ÷ RM10,000 = 4.2x
+
+Follow-up they might ask: "Where did you get this data?"
+"A few sources:
+- Platform data — Facebook Ads Manager and Google Ads both track conversions and revenue.
+- Google Analytics — I used UTM parameters on all ad links, so we could see which campaigns drove sales in GA.
+- Client sales data — For e-commerce clients, I'd get access to Shopify/WooCommerce dashboards.
+- Lead-gen clients — I'd work with their sales team to track closed leads."
+
+Follow-up they might ask: "How did you track conversions?"
+"It depends on the client's business model:
+- E-commerce — Facebook Pixel and Google Ads conversion tracking on the thank-you page.
+- Lead generation — GTM to fire events when forms were submitted.
+- Attribution — I typically used last-click, but for bigger budgets looked at assisted conversions."
+
+Follow-up they might ask: "Why does ROAS vary — 2-3x vs 6-7x?"
+Factor | Lower ROAS (2-3x) | Higher ROAS (6-7x)
+Industry | Competitive (insurance, finance) | Less competitive (niche e-commerce)
+Product price | Low ticket (RM50 items) | High ticket (RM500+ items)
+Margins | Low margin products | High margin products
+Funnel stage | Cold audience campaigns | Retargeting warm audiences
+Brand awareness | New brand, no recognition | Established brand with trust
+
+Follow-up they might ask: "What's a good ROAS?"
+"It depends on the client's margins. If a client has 70% profit margin, 2x ROAS is already profitable. If they have 30% margin, they need at least 3.5x just to break even. I always asked clients their margin and target CPA first, then worked backwards."
+
+Quick Cheat Sheet:
+Question | Key Answer
+ROAS formula | Revenue ÷ Ad Spend
+Data sources | Facebook/Google Ads, GA, client sales data
+Tracking method | Pixel, GTM, UTM parameters, call tracking
+Why it varies | Industry, ticket size, margins, funnel stage, brand maturity
+What's "good" | Depends on margin — ask client's margin first`
+              },
+              {
+                id: "op5",
+                question: "10. Opusin: 10+ clients?",
+                answer: `Systems and prioritization.
+I built a dashboard that tracked all clients' KPIs in one place — so I could spot issues quickly without digging through multiple platforms.
+I also created templates — for reporting, for campaign briefs, for onboarding. This saved hours every week and kept quality consistent.
+Delegation — I worked with designers, media buyers, and content writers. My job was strategy and client relationships. I coordinated the team rather than doing everything myself.
+And honestly, time-blocking — dedicated days for client calls, dedicated time for deep work on strategy. Otherwise you're just reactive all day.`
+              },
+              {
+                id: "op6",
+                question: "11. Opusin: specific example",
+                answer: `Sure. One client was an e-commerce fashion brand spending RM15K/month on Facebook ads with 1.8x ROAS. 
+I audited their account, found they were targeting too broad and using only one ad creative. 
+I rebuilt the audiences using website visitors and lookalikes, tested 5 different creatives, and added a retargeting campaign for cart abandoners. 
+Within 2 months, we hit 4.5x ROAS on the same budget.`
+              }
+            ]
+          },
+          {
+            section: "FINTECH EXPERIENCE: CW TECH",
+            items: [
+              {
+                id: "cw1",
+                question: "12. CW: 47% (RM920 → RM488)",
+                answer: `When I joined, the team was spending heavily on broad digital ads with poor targeting. The cost per lead was RM920, which wasn't sustainable.
+1. I audited the funnel. Found 60% of clicks weren't qualified.
+2. I tightened targeting. Focused on SMEs, Klang Valley, decision-makers 30-55, searching for 'business loan Malaysia'.
+3. I fixed the landing page. Created a dedicated page with clear value prop and simple 4-field form.
+4. I cut wasteful spend. Paused campaigns with CPA above RM700.
+
+"How did you calculate acquisition cost?"
+"CAC = Total Marketing Spend ÷ Number of Approved Loans
+Before: RM46,000 ÷ 50 approved = RM920
+After: RM39,000 ÷ 80 approved = RM488"
+
+Channel | Before (%) | After Optimization (%)
+Google Search | 30% (~RM14K) | 45% (~RM18K)
+Facebook/IG Prospecting | 50% (~RM23K) | 25% (~RM10K)
+Facebook Retargeting | 10% (~RM5K) | 20% (~RM8K)
+Display/Others | 10% (~RM4K) | 5% (~RM2K)
+Offline (roadshows) | 0% | 5% (~RM2K)
+
+"What was the loan ticket size?"
+"SME loans from RM20,000 to RM500,000. Average RM80k-RM120k.
+ROI: RM8,000+ revenue from RM488 acquisition cost."
+
+Full Numbers Cheat Sheet:
+Metric | Before | After
+Monthly ad spend | RM46,000 | RM39,000
+Leads generated | ~400 | ~500
+Cost per lead (CPL) | RM115 | RM78
+Lead → Approved (conversion) | 12% | 38%*
+Approved loans | 50 | 80
+CAC | RM920 | RM488
+
+How did you track all this?
+Data | Source
+Ad spend & clicks | Google Ads, Facebook Ads Manager
+Leads (form submissions) | HubSpot CRM
+Lead → Approval status | Internal loan management system
+UTM tracking | Google Analytics`
+              },
+              {
+                id: "cw2",
+                question: "13. CW: 38% conversion rate — 3x industry standard?",
+                answer: `In FinTech lead-gen, conversion = lead to approved loan. Industry average is about 12%.
+How I got to 38%:
+1. Better lead qualification upfront. Added pre-qualifying questions to the form.
+2. Speed to contact. Implemented 15-minute call rule.
+3. Nurture sequence. Email/SMS for cold leads.
+4. Feedback loop with sales. Excluded startups under 2 years.
+The 38% was for optimized campaigns. Blended rate was ~28%.`
+              },
+              {
+                id: "cw3",
+                question: "14. CW: 3,200 leads from One Utama partnership?",
+                answer: `This was an offline activation strategy.
+The insight: SME owners go to One Utama business/SME zones.
+The pitch: Offered free business financing consultation + lucky draw.
+The result: 3,200+ leads collected over 2 weeks. Cost ~RM15,000. Under RM5 per lead vs RM488 online.
+Conversion: ~25%. Solid brand awareness impact.`
+              },
+              {
+                id: "cw4",
+                question: "15. CW: cross-functional teams",
+                answer: `I coordinated with:
+- Engineering: To build UTM tracking and CRM integration.
+- Finance: Weekly dashboard for ROI/disbursement value.
+- Analytics: Built lead scoring model based on business age/revenue.
+- Sales: Weekly feedback loop on lead quality.`
+              },
+              {
+                id: "cw5",
+                question: "16. CW: GTM",
+                answer: `Lean, focused GTM approach:
+Target: Klang Valley SMEs, owners 30-55, 2+ years old, RM500K+ annual revenue.
+Channels: Google Search (High Intent), FB/IG (Lookalike), Offline (One Utama).
+Messaging tested: 'Fast approval' (winner), 'No collateral', 'Low interest'.
+Funnel: Ad → Landing page → Form → 15-min Sales Call → Approval.`
+              }
+            ]
+          },
+          {
+            section: "TELCO EXPERIENCE: DIGI",
+            items: [
+              {
+                id: "dg1",
+                question: "17. Digi: 34% YoY?",
+                answer: `Three main levers:
+1. Channel optimization: Reduced checkout steps in MyDigi app from 5 to 3. 15% conversion lift.
+2. Campaign optimization: Segmented messaging for Heavy users, Low balance users, and Streamers. 3x better performance.
+3. New revenue streams: Targeted campaigns for VAS (Spotify, PUBG, iflix).
+Combined digital revenue grew from RM48M to RM64M.`
+              },
+              {
+                id: "dg2",
+                question: "18. Digi: acquisition cost by 28%?",
+                answer: `Reduced CAC from RM180 to RM130:
+1. Refined targeting: Worked with data science for predictive audiences.
+2. High-intent channels: Moved budget to Google Search and Retargeting.
+3. Negotiated rates: Consolidated spend with agencies for 10-15% better CPM.
+
+CAC Numbers Cheat Sheet:
+Metric | Before | After
+Monthly acquisition spend | ~RM900K | ~RM850K
+New postpaid sign-ups | ~5,000 | ~6,500
+CAC | RM180 | RM130
+Reduction | — | 28%`
+              },
+              {
+                id: "dg3",
+                question: "19. Digi: 42% conversion improvement?",
+                answer: `Conversion went from 2.8% to 4.0%:
+1. UX improvements: Simplified registration, guest checkout, improved speed.
+2. Technology partnerships: Integrated GrabPay, Boost, TNG to remove friction.
+3. Personalization: Dynamic landing pages for different user segments.
+
+Conversion Numbers Cheat Sheet:
+Metric | Before | After
+Monthly unique visitors | ~1.2M | ~1.3M
+Conversion rate | 2.8% | 4.0%
+Improvement | — | 42%
+Monthly transactions | ~33,600 | ~52,000`
+              },
+              {
+                id: "dg4",
+                question: "20. Digi: increase ARPU by RM17?",
+                answer: `ARPU increased from RM45 to RM62:
+1. Upselling: Pushed RM30/RM50 packages instead of RM10 add-ons.
+2. Bundling: Data + VAS (Spotify) at slight discount.
+3. Cross-selling: Post-purchase screens for VAS.
+4. Segment targeting: Identified high-spend users via data science.`
+              }
+            ]
+          },
+          {
+            section: "CAREER & NP DIGITAL FIT",
+            items: [
+              {
+                id: "np1",
+                question: "5. Who Is NP Digital",
+                answer: `NP Digital is a global performance marketing agency founded by Neil Patel — one of the most recognized names in digital marketing. 
+
+The agency focuses on SEO, Paid Media, content, and data-driven strategies. You've won some impressive awards recently — Campaign Magazine's Global Agency of the Year in 2024 and Google's Agency Excellence Award for Media Unification. 
+
+What excites me is the culture — 'Think Big, Own It, Have Fun' — and the fact that you're expanding in Malaysia."`
+              },
+              {
+                id: "np2",
+                question: "21. Why Are You Leaving?",
+                answer: `I joined AEON as part of the pioneer team — I built the digital marketing function from scratch, launched the company's first website, and drove over 42,000 impressions in under a year. It was a great experience building something from zero.
+Recently, there's been a leadership transition — my CEO, who I worked closely with, has moved on, and with the new leadership, the business direction has shifted. It felt like a natural point to explore new opportunities.
+I'm looking for an environment where I can work with a larger team, learn from experts, and take on bigger challenges. NP Digital's agency model — working across multiple clients, with specialists in SEO and Paid Media — is exactly that kind of environment.`
+              },
+              {
+                id: "np3",
+                question: "22. What's Your Biggest Challenge There?",
+                answer: `Honestly, doing everything alone. I'm the strategist, the executor, the analyst, and the project manager. It's great for learning ownership, but I've hit a ceiling. I want to be in a team where I can go deeper on performance marketing rather than spreading thin across everything.`
+              },
+              {
+                id: "np4",
+                question: "23. Why NP Digital?",
+                answer: `1. The reputation: Neil Patel's content helped me learn early in my career. Winning Global Agency of the Year tells me this is a company doing things right.
+2. Agency model: I've seen what good agencies deliver vs bad. I want to solve problems for multiple clients and sharpen skills at a deeper level.
+3. Malaysia opportunity: You're expanding here — I want to help build market development and client relationships.
+4. Culture: 'Think Big, Own It, Have Fun' resonates with how I work.`
+              },
+              {
+                id: "np5",
+                question: "24. Why should we hire you over other candidates?",
+                answer: `1. Agency + Client-side experience: Understand what clients need, not just what agencies want to sell.
+2. Strategy + Execution: Can advise C-Suite and roll up sleeves for Google Ads/SEO.
+3. Builder mindset: Built AEON from zero, built Opusin processes, built CW Tech GTM.
+4. Trilingual: English, BM, Mandarin — advantage for MY/SG/HK/Taiwan.`
+              },
+              {
+                id: "np6",
+                question: "25. What's the biggest mistake you've made in a campaign?",
+                answer: `Early at Opusin, I failed to exclude existing customers from a 20% off 'New Customer' Facebook campaign.
+Existing customers saw the ad, got frustrated, and complained. We wasted RM3,000.
+I learned that audience hygiene is non-negotiable. I built a checklist for every company since: exclude purchasers, converters, email lists, and check overlap. It was a RM3,000 lesson in attention to detail.`
+              },
+              {
+                id: "np7",
+                question: "26. What are your weaknesses?",
+                answer: `I can be impatient when things move slowly. I like to move fast and iterate. At Digi, bureaucracy was hard.
+What I'm doing about it: I now try to understand the 'why' behind processes (compliance, budget approvals) and manage expectations while using waiting time productively.`
+              }
+            ]
+          }
+        ];
+
+        const HighlightedText = ({ text, searchTerms }) => {
+          if (!searchTerms.length || !text) return <>{text}</>;
+          const escapedTerms = searchTerms
+            .filter(term => term.length > 0)
+            .map(term => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+          if (!escapedTerms.length) return <>{text}</>;
+          const regex = new RegExp(`(${escapedTerms.join('|')})`, 'gi');
+          const parts = text.split(regex);
+          return (
+            <>
+              {parts.map((part, i) => 
+                regex.test(part) ? (
+                  <mark key={i} className="bg-yellow-200 text-slate-900 px-0.5 rounded-sm shadow-sm">{part}</mark>
+                ) : part
+              )}
+            </>
+          );
+        };
+
+        const SmartRenderer = ({ content, searchTerms }) => {
+          const lines = content.split('\n');
+          const elements = [];
+          let tableRows = [];
+
+          const flushTable = (key) => {
+            if (tableRows.length > 0) {
+              elements.push(
+                <div key={`table-${key}`} className="my-6 overflow-hidden rounded-xl border border-slate-200 bg-white">
+                  <table className="w-full text-sm border-collapse">
+                    <thead>
+                      <tr className="bg-slate-50 border-b border-slate-200">
+                        {tableRows[0].map((cell, idx) => (
+                          <th key={idx} className="p-3 font-semibold text-slate-700 text-left">
+                            <HighlightedText text={cell.trim()} searchTerms={searchTerms} />
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {tableRows.slice(1).map((row, rIdx) => (
+                        <tr key={rIdx} className="hover:bg-slate-50/50 transition-colors">
+                          {row.map((cell, cIdx) => (
+                            <td key={cIdx} className="p-3 text-slate-600">
+                              <HighlightedText text={cell.trim()} searchTerms={searchTerms} />
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              );
+              tableRows = [];
+            }
+          };
+
+          lines.forEach((line, index) => {
+            if (line.includes('|')) {
+              tableRows.push(line.split('|'));
+              return;
+            } else {
+              flushTable(index);
+            }
+
+            if (line.toLowerCase().startsWith('situation:') || line.toLowerCase().startsWith('action:') || line.toLowerCase().startsWith('result:')) {
+                elements.push(
+                    <div key={index} className="mt-4 mb-2 text-xs font-bold text-blue-500 uppercase tracking-widest flex items-center gap-2">
+                        <i data-lucide="chevron-right" className="w-3.5 h-3.5"></i> {line.split(':')[0]}
+                    </div>
+                );
+                elements.push(
+                    <p key={index + 'content'} className="mb-4 text-slate-700 leading-relaxed font-medium">
+                        <HighlightedText text={line.split(':')[1]} searchTerms={searchTerms} />
+                    </p>
+                );
+                return;
+            }
+
+            if (line.toLowerCase().startsWith('formula:')) {
+              elements.push(
+                <div key={index} className="my-4 bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-xl">
+                  <div className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-1 flex items-center gap-2">
+                    <i data-lucide="trending-up" className="w-3.5 h-3.5"></i> Calculation
+                  </div>
+                  <div className="text-blue-900 font-mono text-lg font-bold">
+                    <HighlightedText text={line} searchTerms={searchTerms} />
+                  </div>
+                </div>
+              );
+              return;
+            }
+
+            if (line.toLowerCase().includes('follow-up')) {
+              elements.push(
+                <div key={index} className="mt-8 mb-4 bg-purple-50 p-4 rounded-xl border border-purple-100 flex gap-4">
+                  <div className="bg-purple-500 text-white p-2 rounded-lg h-fit">
+                    <i data-lucide="message-square" className="w-[18px] h-[18px]"></i>
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-purple-600 uppercase mb-1">Potential Question</div>
+                    <p className="text-purple-900 font-semibold italic">
+                      <HighlightedText text={line} searchTerms={searchTerms} />
+                    </p>
+                  </div>
+                </div>
+              );
+              return;
+            }
+
+            if (line.trim().startsWith('"')) {
+              elements.push(
+                <blockquote key={index} className="my-4 border-l-2 border-slate-300 pl-4 italic text-slate-600">
+                  <HighlightedText text={line} searchTerms={searchTerms} />
+                </blockquote>
+              );
+              return;
+            }
+
+            if (line.trim()) {
+              elements.push(
+                <p key={index} className="mb-2 text-slate-700 leading-relaxed">
+                  <HighlightedText text={line} searchTerms={searchTerms} />
+                </p>
+              );
+            } else {
+              elements.push(<div key={index} className="h-4" />);
+            }
+          });
+
+          flushTable('end');
+          return <div className="space-y-1">{elements}</div>;
+        };
+
+        function App() {
+          const [searchTerm, setSearchTerm] = useState('');
+          const [isSidebarOpen, setSidebarOpen] = useState(false);
+          const [activeId, setActiveId] = useState(null);
+
+          useEffect(() => {
+            if (typeof lucide !== 'undefined') {
+              lucide.createIcons();
+            }
+          });
+
+          const searchKeywords = useMemo(() => {
+            return searchTerm.trim().split(/\s+/).filter(t => t.length > 0);
+          }, [searchTerm]);
+
+          const filteredData = useMemo(() => {
+            if (!searchTerm.trim()) return STUDY_DATA;
+            return STUDY_DATA.map(section => ({
+              ...section,
+              items: section.items.filter(item => {
+                const content = (item.question + ' ' + item.answer).toLowerCase();
+                return searchKeywords.every(k => content.includes(k.toLowerCase()));
+              })
+            })).filter(section => section.items.length > 0);
+          }, [searchTerm, searchKeywords]);
+
+          const scrollToSection = (id) => {
+            const el = document.getElementById(id);
+            if (el) {
+              const offset = 100;
+              const bodyRect = document.body.getBoundingClientRect().top;
+              const elementRect = el.getBoundingClientRect().top;
+              const elementPosition = elementRect - bodyRect;
+              const offsetPosition = elementPosition - offset;
+              window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+              setSidebarOpen(false);
+              setActiveId(id);
+            }
+          };
+
+          return (
+            <div className="min-h-screen bg-white flex flex-col font-sans text-slate-900 selection:bg-blue-100">
+              <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+                <div className="max-w-screen-2xl mx-auto px-6 h-16 flex items-center gap-6">
+                  <button onClick={() => setSidebarOpen(true)} className="lg:hidden p-2 -ml-2 hover:bg-slate-100 rounded-lg">
+                    <i data-lucide="menu" className="w-5 h-5"></i>
+                  </button>
+                  <div className="flex items-center gap-3 min-w-max">
+                    <div className="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center text-white">
+                        <i data-lucide="award" className="w-4 h-4"></i>
+                    </div>
+                    <span className="font-bold text-lg tracking-tight hidden sm:inline uppercase">Experience Wiki</span>
+                  </div>
+                  <div className="flex-1 relative group">
+                    <i data-lucide="search" className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-500 transition-colors w-[18px] h-[18px]"></i>
+                    <input
+                      type="text"
+                      placeholder="Search AEON, Opusin, Digi, CW Tech, ROAS..."
+                      className="w-full pl-11 pr-4 py-2.5 bg-slate-100 border-2 border-transparent focus:border-blue-500 focus:bg-white rounded-2xl outline-none transition-all text-sm font-medium"
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                  </div>
+                </div>
+              </header>
+
+              <div className="max-w-screen-2xl mx-auto w-full flex-1 flex">
+                <aside className={`
+                  fixed inset-y-0 left-0 z-[60] w-80 bg-white border-r border-slate-200 p-6 
+                  transform transition-transform lg:sticky lg:top-16 lg:h-[calc(100vh-64px)] lg:translate-x-0
+                  ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}
+                `}>
+                  <div className="flex items-center justify-between mb-8 lg:hidden">
+                    <span className="font-bold text-xl uppercase tracking-tighter">Case Studies</span>
+                    <button onClick={() => setSidebarOpen(false)} className="p-2 hover:bg-slate-100 rounded-lg">
+                        <i data-lucide="x" className="w-5 h-5"></i>
+                    </button>
+                  </div>
+
+                  <nav className="space-y-8 overflow-y-auto pr-2 h-full lg:h-[calc(100vh-140px)] sidebar-scroll">
+                    {STUDY_DATA.map((section) => (
+                      <div key={section.section}>
+                        <h4 className="text-[11px] font-black text-slate-900 uppercase tracking-[0.15em] mb-4 px-3 bg-slate-50 py-2 rounded-lg border border-slate-100 shadow-sm">
+                          {section.section}
+                        </h4>
+                        <div className="space-y-1.5">
+                          {section.items.map((item) => {
+                             const numPart = item.question.split('. ')[0];
+                             const textPart = item.question.split('. ')[1] || item.question;
+                             return (
+                              <button
+                                key={item.id}
+                                onClick={() => scrollToSection(item.id)}
+                                className={`
+                                  w-full text-left px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-all flex items-start gap-2.5 group
+                                  ${activeId === item.id ? 'bg-blue-50 text-blue-700' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'}
+                                `}
+                              >
+                                <span className="flex-shrink-0 opacity-60 tabular-nums">
+                                  {numPart})
+                                </span>
+                                <span className="leading-relaxed break-words whitespace-normal">
+                                  {textPart}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </nav>
+                </aside>
+
+                <main className="flex-1 px-6 lg:px-16 py-12 bg-slate-50/30">
+                  {filteredData.length === 0 ? (
+                    <div className="flex flex-col items-center justify-center py-32 text-center">
+                      <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mb-6 shadow-sm border border-slate-200">
+                        <i data-lucide="search" className="text-slate-300 w-8 h-8"></i>
+                      </div>
+                      <h3 className="text-xl font-bold text-slate-900">No matching experience found</h3>
+                      <button onClick={() => setSearchTerm('')} className="mt-6 px-6 py-2 bg-slate-900 text-white rounded-xl text-sm font-bold hover:bg-slate-800 transition-colors">
+                        Clear Search
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="max-w-3xl mx-auto space-y-24">
+                      {filteredData.map((section) => (
+                        <div key={section.section} className="space-y-12">
+                          <div className="border-b-2 border-slate-900 pb-4 inline-block">
+                            <h2 className="text-sm font-black text-slate-900 uppercase tracking-widest">{section.section}</h2>
+                          </div>
+
+                          <div className="space-y-20">
+                            {section.items.map((item) => (
+                              <article key={item.id} id={item.id} className="scroll-mt-24 group">
+                                <header className="mb-6">
+                                  <div className="flex items-center gap-2 text-blue-600 mb-3 font-mono text-[10px] font-bold uppercase tracking-widest">
+                                    <i data-lucide="check-circle" className="w-3 h-3"></i> VERIFIED CASE STUDY
+                                  </div>
+                                  <h3 className="text-3xl font-black text-slate-900 tracking-tight leading-[1.15]">
+                                    <HighlightedText text={item.question.split('. ')[1] || item.question} searchTerms={searchKeywords} />
+                                  </h3>
+                                </header>
+
+                                <div className="border-l-4 border-slate-200 pl-8 ml-1 py-1 transition-colors group-hover:border-blue-500/20">
+                                  <SmartRenderer content={item.answer} searchTerms={searchKeywords} />
+                                </div>
+                              </article>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </main>
+              </div>
+
+              {isSidebarOpen && <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 lg:hidden" onClick={() => setSidebarOpen(false)} />}
+            </div>
+          );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
